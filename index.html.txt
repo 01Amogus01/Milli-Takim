@@ -1,0 +1,39 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Milli Takım Sesli Kadro</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background: #f4f4f4; }
+        button { padding: 20px 40px; font-size: 20px; cursor: pointer; border-radius: 10px; border: none; background: #e30a17; color: white; }
+    </style>
+</head>
+<body>
+    <h2 id="oyuncuIsmi">Oyuncu Hazırlanıyor...</h2>
+    <p>İsmi duymak için aşağıdaki butona tıkla:</p>
+    <button onclick="seslendir()">SÖYLE</button>
+
+    <script>
+        // Linkteki ?isim= kısmını alan fonksiyon
+        const urlParams = new URLSearchParams(window.location.search);
+        const isim = urlParams.get('isim');
+        
+        if(isim) {
+            document.getElementById('oyuncuIsmi').innerText = isim.replace(/([A-Z])/g, ' $1').trim();
+        }
+
+        function seslendir() {
+            if (isim) {
+                const mesaj = new SpeechSynthesisUtterance(isim);
+                mesaj.lang = 'tr-TR';
+                mesaj.rate = 0.9; // Konuşma hızı
+                window.speechSynthesis.speak(mesaj);
+            } else {
+                alert("İsim bulunamadı!");
+            }
+        }
+    </script>
+</body>
+</html>
